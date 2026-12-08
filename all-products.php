@@ -1,16 +1,23 @@
+<?php
+require_once __DIR__ . '/includes/database-functions.php';
+
+$categories = getActiveMainCategories();
+$pageSeo = getPageSEO('products');
+?>
+
 <!DOCTYPE html>
 <html class="no-js" lang="en">
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
-  <title> USP IP BP EP JP FCC Food Grade manufacturers | Anmol Chemicals Pvt Ltd </title>
+  <title> <?php echo htmlspecialchars($pageSeo['meta_title']); ?> </title>
 
-    <link rel="canonical" href="https://anmolchemicals.org/" />
-    <meta name="keywords" content="Buy Activated Charcoal, Aluminium Ammonium Sulphate, Aluminium Chloride Anhydrous, Aluminium Chloride Hexahydrate, Aluminium Chloride Hydrated, Aluminium Nitrate, Aluminium Potassium Sulphate, Aluminium Sulphate, Ammonium Acetate, Ammonium Bicarbonate, Ammonium Bromide, Ammonium Carbonate, Ammonium Chloride, Ammonium Dichromate, Ammonium Dihydrogen Phosphate, Ammonium Ferrous Sulphate, Ammonium Formate, Ammonium Molybdate, Ammonium Nickel Sulphate, Ammonium Nitrate, Ammonium Oxalate, Ammonium Pentaborate, Ammonium Persulphate, Ammonium Phosphate Dibasic, Ammonium Phosphate Monobasic, Ammonium Sulphate, Ammonium Thiocyanate, Barium Acetate, Barium Carbonate, Barium Chloride, Barium Hydroxide, Barium Nitrate, Barium Sulphate, Benzoic Acid, Benzyl Alcohol, Borax, Boric Acid, Calamine, Calcium Acetate, Calcium Carbonate, Calcium Chloride, Calcium Hydrogen Phosphate, Calcium Hydroxide, Calcium Nitrate, Calcium Oxide, Calcium Phosphate Dibasic, Calcium Phosphate Tribasic, Calcium Sulphate Anhydrous, Calcium Sulphate Dihydrate, Calcium Sulphate Dried, Chromic Acid, Chromium Chloride, Chromium Oxide Green, Cobalt Acetate, Copper Acetate, Copper Chloride, Copper Hydroxide Carbonate, Copper Nitrate, Copper Oxide, Copper Powder, Copper Sulphate, Ctiric Acid, Cuprous Chloride, Cuprous Oxide, Di-Ammonium Hydrogen Phosphate, Di-Potassium hydrogen Phosphate, Di-Potassium Phosphate, Di-Sodium Hydrogen Citrate, Di-Sodium Phosphate, DL-Tartaric Acid, EDTA Acid, EDTA Di-potassium, EDTA Di-sodium, EDTA Ferric Monosodium, EDTA Tetrasodium, Ferric Chloride Anhydrous, Ferric Nitrate, Ferric Oxide, Ferric Pyrophosphate, Ferric Sulphate, Ferrous Sulphate, Lead Acetate, Lead Dioxide, Lead Nitrate, Magnesium Acetate, Magnesium Carbonate, Magnesium Chloride, Magnesium Hydroxide, Magnesium Metal, Magnesium Nitrate, Magnesium Oxide, Magnesium Phosphate, Magnesium Sulphate, Manganese Acetate, Manganese Carbonate, Manganese Chloride, Manganese Dioxide, Manganese Sulphate, Molybdic Acid, Mono Ammonium, Phosphate, Mono Potassium Phosphate, Mono Sodium Phosphate, Oxalic Acid, Phthalic Acid, Potassium Acetate, Potassium Bromate, Potassium Bromide, Potassium Carbonate, Potassium Chloride, Potassium Chromate, Potassium Citrate, Potassium Dichromate, Potassium Dihydrogen Phosphate, Potassium Ferricyanide, Potassium Ferrocyanide, Potassium Hydrogen Carbonate, Potassium Hydrogen Phthalate, potassium Hydrogen Sulphate, Potassium Hydroxide Flakes,Potassium hydroxide Pellets, Potassium Iodate, Potassium iodide, Potassium Metabisulphite, Potassium Nitrate, Potassium Nitrite, Potassium Oxalate, Potassium Permanganate, Potassium Persulphate, Potassium Phosphate Dibasic, Potassium Phosphate Monobasic, Potassium Sodium Tartrate, Potassium Sulphate, Potassium Thiocyanate, Soda Lime, Sodium Acetate, Sodium Acid Phosphate, Sodium Azide, Sodium Benzoate, Sodium Bicarbonate, Sodium Bromide, Sodium Carbonate, Sodium Chloride, Sodium Chromate, Sodium Citrate, Sodium Dichromate, Sodium Formate, Sodium Hexametaphosphate, Sodium Hydrogen Sulphate, Sodium Hydrogen Sulphite, Sodium Hydroxide Flakes, Sodium Hydroxide Pellets, Sodium Metabisulphite, Sodium molybdate, Sodium Nitrate, Sodium Nitrite, Sodium Oxalate, Sodium Persulphate, Sodium Phosphate Dibasic, Sodium Phosphate Monobasic, Sodium Sulphate Anhydrous, Sodium Sulphite Anhydrous, Sodium Thiocyanate, Sodium Thiosulphate, Sodium Tripolyphosphate, Strontium Carbonate, Strontium Chloride, Strontium Nitrate, Succinic Acid, Thiourea, Tin Chloride, Tin Sulphate, Trichloroacetic Acid, Tri-Sodium Phosphate, Urea, Zinc Acetate, Zinc Borate, Zinc Bromide, Zinc Carbonate, Zinc Chloride, Zinc Nitrate, Zinc Oxide,Zinc Sulphate, top-selling-Bulk Dugs/API,Excipients, pharmaceuticals,top-10- API,Excipients-pharmaceuticals-nutritional supplements,minerals,speciality chemicals etc-list-fda,what-is-Bulk Dugs/API,Excipients-pharmatop-api-manufacturing-companies-in-india,top-API,Excipients-manufacturers-in-india-2021,top-10-api-pharma-companies-in-world,top -100-api-pharma-companies-in-india ">
-  <meta name="robots" content="index, follow" />
+    <link rel="canonical" href= "<?php echo htmlspecialchars($pageSeo['canonical_url']); ?>" />
+    <meta name="keywords" content= "<?php echo htmlspecialchars($pageSeo['meta_keywords']); ?>" />
+  <meta name="robots" content="<?php echo ($pageSeo['robots_index'] ?? 1) ? 'index' : 'noindex';?>, <?php echo ($pageSeo['robots_follow'] ?? 1) ? 'follow' : 'nofollow';?>" />
   <meta name="description" content="" />
-    <meta name="description" content="Anmol chemicals Pvt. Ltd. - Manufacturers of  Bulk Drugs / API, Excipients, pharmaceuticals,nutritional supplements,minerals,speciality chemicals etc.">
+    <meta name="description" content="<?php echo htmlspecialchars($pageSeo['meta_description']); ?>" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <!-- Favicon -->
   <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png" />
@@ -85,267 +92,65 @@
     <div class="page-content">
 
       <!-- Research Style 1 -->
-      <section class="portfolio-style-1">
+      <section class="portfolio-style-1" id="categories-section">
         <div class="container">
-          <div class="row">
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Chemical">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/ip-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Chemical Industry Innovation" href="images/all-pro-ip/ip-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">IP</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Chemical Industry Innovation</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Factory">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/bp-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Manufacture Petroleum Camber" href="images/all-pro-ip/bp-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">BP</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Manufacture Petroleum Camber</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Construction">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/usp-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Building Construction Project"
-                        href="images/all-pro-ip/usp-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">USP</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Building Construction Project</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Engineering">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/ph-ur-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Boston Railway Elements" href="images/all-pro-ip/ph-ur-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">Ph.Eru</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Boston Railway Elements</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 manufacture">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/fcs-1.jpg" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="GC Phoenix Engineering" href="images/all-pro-ip/fcs-1.jpg">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">FCC</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">GC Phoenix Engineering</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Industrial">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/jp.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Industry Logistic Solutions" href="images/all-pro-ip/jp.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">JP</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Industry Logistic Solutions</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Industrial">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/acs-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Industry Logistic Solutions" href="images/all-pro-ip/acs-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">ACS</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Industry Logistic Solutions</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Construction">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/ar-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Construction Online Event" href="images/all-pro-ip/ar-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">AR</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Construction Online Event</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-            <div class="col-md-4">
-              <article class="pbmit-portfolio-style-1 Engineering">
-                <div class="pbminfotech-post-content">
-                  <div class="pbmit-portfolio-img-wrapper">
-                    <div class="pbmit-featured-wrapper">
-                      <img src="images/all-pro-ip/ir-1.png" class="img-fluid" alt="">
-                    </div>
-                    <div class="pbminfotech-icon-box pbminfotech-media-link">
-                      <a class="pbmit-lightbox" title="Mineral Specialty Solutions" href="images/all-pro-ip/ir-1.png">
-                        <i class="pbmit-base-icon-plus"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="pbminfotech-box-content">
-                    <div class="pbminfotech-titlebox">
-                      <h6 class="pbmit-port-cat">
-                        <a href="#" rel="tag">LR</a>
-                      </h6>
-                      <!-- <h3 class="pbmit-portfolio-title">
-                        <a href="project-single-details.html">Mineral Specialty Solutions</a>
-                      </h3> -->
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="row">
+               <div class="row">
+                <?php if (!empty($categories)): ?>
+                    <?php foreach ($categories as $category):  ?>
+                      
+                        <div class="col-md-3">
+                            <article class="pbmit-portfolio-style-1">
+                                <div class="pbminfotech-post-content">
+                                    <a href="category.php?slug=<?= urlencode($category['slug']) ?>" rel="tag">
+                                    <div class="pbmit-portfolio-img-wrapper">
+                                      <?php
+                                          $noImage = 'images/no-image/no-image.webp';
+                                          $imageSrc = !empty($category['image']) ? $category['image'] : $noImage;
+                                          ?>
+                                        <div class="pbmit-featured-wrapper">
+                                              <img
+                                                  src="<?= htmlspecialchars($imageSrc) ?>"
+                                                  class="img-fluid"
+                                                  alt="<?= htmlspecialchars($category['category_name']) ?>"
+                                              >
+                                          </div>
 
+                                       <!-- <div class="pbminfotech-icon-box pbminfotech-media-link">
+                                            <a
+                                                class="pbmit-lightbox"
+                                                title="<?= htmlspecialchars($category['category_name']) ?>"
+                                                href="<?= htmlspecialchars($imageSrc) ?>"
+                                            >
+                                                <i class="pbmit-base-icon-plus"></i>
+                                            </a>
+                                        </div> -->
+                                    </div>
+                                    </a>
 
-
-          </div>
+                                    <div class="pbminfotech-box-content">
+                                      <div class="pbminfotech-titlebox">
+                                        <h6 class="pbmit-port-cat">
+                                              <a href="category.php?slug=<?= urlencode($category['slug']) ?>" rel="tag">
+                                                    <?= htmlspecialchars($category['category_name']) ?>
+                                              </a>
+                                         </h6>
+                                         </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <div class="col-md-12">
+                        <p class="text-center">No category available at the moment.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
         </div>
-    </div>
-    </article>
-  </div>
-
-  </div>
-  </div>
-  </section>
-  <!-- Research Style 1 End -->
-
   </div>
   <!-- Page Content End -->
 
   <!-- footer -->
-
   <?php include ('common/footer.php')?>
   <!-- footer End -->
 
@@ -387,6 +192,21 @@
   <script src="js/circle-progress.js"></script>
   <!-- Scripts JS -->
   <script src="js/scripts.js"></script>
+
+  <script>
+window.addEventListener('load', function () {
+    var target = document.getElementById('categories-section');
+    if (!target) return;
+
+    var header = document.querySelector('.pbmit-header-sticky, .header-style-1');
+    var offset = header ? header.offsetHeight : 0;
+
+    var extra = 120;   // increase to scroll further down, decrease to scroll less
+
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset + extra;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+});
+</script>
 
   <script>
   (function() {

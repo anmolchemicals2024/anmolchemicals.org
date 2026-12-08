@@ -1,3 +1,33 @@
+<?php
+require_once __DIR__ . '/../includes/database-functions.php';
+
+if (!function_exists('e')) {
+    function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
+}
+
+// Site settings (cached per request, so this adds no extra queries when header.php already loaded it)
+$siteData     = getSiteSettingsData();
+require_once __DIR__ . '/../includes/visitor-counter.php';
+$footVisTotal = visitorTotal($GLOBALS['pdo'] ?? null);   // null until the tables exist
+$siteSettings = $siteData['settings'];
+$siteEmails   = $siteData['emails'];
+$siteHotlines = $siteData['hotlines'];
+$siteSocial   = $siteData['social_links'];
+
+// Labels fall back to the original text
+$footHotLabel   = trim($siteSettings['header_hotline_label'] ?? '') ?: 'Hot Line';
+$footMailLabel  = trim($siteSettings['header_email_label'] ?? '') ?: 'E-mail Address';
+$footLocLabel   = trim($siteSettings['header_location_label'] ?? '') ?: 'Our Location';
+$footAboutLabel = trim($siteSettings['footer_about_label'] ?? '') ?: 'ABOUT US';
+$footContLabel  = trim($siteSettings['footer_contact_label'] ?? '') ?: 'QUICK CONTACT';
+$footVisLabel   = trim($siteSettings['footer_visitor_label'] ?? '') ?: 'Visitors Count';
+
+// Values
+$footLocValue   = trim($siteSettings['header_location_value'] ?? '');
+$footAboutText  = trim($siteSettings['footer_about_value'] ?? '');
+$footContText   = trim($siteSettings['footer_contact_value'] ?? '');
+$footVisImage   = trim($siteSettings['footer_visitor_image'] ?? '');
+?>
 <div class="pbmit-footer-overlay">
 
   <div class="pbmit-footer-overlay-inner">
@@ -16,10 +46,11 @@
 
               <i class="pbmit-industrey-icon pbmit-base-icon-time-call"></i>
 
-              <div class="pbmit-footer-contact-info-wrap">
-
-                <span class="pbmit-label pbmit-label-2">Hot Line</span>+91-22-2377-0100
-
+             <div class="pbmit-footer-contact-info-wrap">
+                <span class="pbmit-label pbmit-label-2"><?= e($footHotLabel) ?></span>
+                <?php foreach ($siteHotlines as $i => $line): ?>
+                  <?= $i > 0 ? '<br>' : '' ?><a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $line['value'])) ?>"><?= e($line['value']) ?></a>
+                <?php endforeach; ?>
               </div>
 
             </div>
@@ -31,13 +62,11 @@
             <div class="pbmit-footer-contact-info-inner d-flex align-items-center">
 
               <i class="pbmit-industrey-icon pbmit-base-icon-email"></i>
-
               <div class="pbmit-footer-contact-info-wrap">
-
-                <span class="pbmit-label pbmit-label-2">E-mail Address</span><a href="index.php" class="__cf_email__"
-
-                  data-cfemail="553c3b3120262127302c3c3b333a153238343c397b363a38">info@anmolchemicals.org</a>
-
+                <span class="pbmit-label pbmit-label-2"><?= e($footMailLabel) ?></span>
+                <?php foreach ($siteEmails as $i => $mail): ?>
+                  <?= $i > 0 ? '<br>' : '' ?><a href="mailto:<?= e($mail['value']) ?>"><?= e($mail['value']) ?></a>
+                <?php endforeach; ?>
               </div>
 
             </div>
@@ -50,11 +79,11 @@
 
               <i class="pbmit-industrey-icon pbmit-base-icon-send"></i>
 
-              <div class="pbmit-footer-contact-info-wrap">
-
-                <span class="pbmit-label pbmit-label-2">Our Location</span> 5th Floor, Times Tower, Kamala Mills Compound, Lower Parel (W), Mumbai
-
-              </div>
+            <div class="pbmit-footer-contact-info-wrap">
+            <span class="pbmit-label pbmit-label-2"><?= e($footLocLabel) ?></span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=<?= urlencode($footLocValue) ?>"
+              target="_blank" rel="noopener"><?= nl2br(e($footLocValue)) ?></a>
+          </div>
 
             </div>
 
@@ -156,19 +185,13 @@
 
           <div class="widget">
 
-            <h2 class="widget-title">ABOUT US</h2>
+            <h2 class="widget-title"><?= e($footAboutLabel) ?></h2>
 
             <div class="textwidget">
 
               <p>
 
-                <span style="font-size: 14px;
-
-    font-weight: 500;">ANMOL
-
-                  CHEMICALS PRIVATE LIMITED</span> is the pioneer manufacturer and exporter of Speciality Chemicals,
-
-                Pharmaceutical Actives, Excipients, Food Additives, Fragrance, and Flavors in India.<br />
+                <?= e($footAboutText) ?><br />
 
                 <a class="btn-arrow" href="contact-us.php"><span> Get a quote</span></a>
 
@@ -192,7 +215,7 @@
 
               <li><a href="all-products.php">Products</a></li>
 
-              <li><a href="mission_vision.php">Vision/Value</a></li>
+              <!-- <li><a href="mission_vision.php">Vision/Value</a></li> -->
 
               <li><a href="career.php">Career</a></li>
 
@@ -208,26 +231,49 @@
 
           <div class="widget">
 
-            <h2 class="widget-title">QUICK CONTACT</h2>
+            <h2 class="widget-title"><?= e($footContLabel) ?></h2>
 
             <div class="textwidget">
 
-              <p>5th Floor, Times Tower, Kamala Mills Compound, Lower Parel (W), Mumbai.</p>
+             <?php if ($footLocValue !== ''): ?>
+                <p>
+                    <a
+                      href="https://www.google.com/maps/dir/?api=1&destination=<?= urlencode($footLocValue) ?>"
+                      target="_blank"
+                      rel="noopener"
+                      title="<?= e($footLocValue) ?>">
+                        <?= nl2br(e($footLocValue)) ?>
+                    </a>
+                </p>
+            <?php endif; ?>
 
+              <?php if ($footContText !== ''): ?>
               <p>
 
-                If you have any questions or need help, feel free to contact with our team.
+                <?= e($footContText) ?>
 
               </p>
+              <?php endif; ?>
 
-              <h3 class="footer-phone">+91-22-2377-0100</h3>
+           <?php if (!empty($siteHotlines)): ?>
+            <h3 class="footer-phone">
+                <?php foreach ($siteHotlines as $i => $line): ?>
+                    <?= $i > 0 ? '<br>' : '' ?>
+                    <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $line['value'])) ?>">
+                        <?= e($line['value']) ?>
+                    </a>
+                <?php endforeach; ?>
+            </h3>
+        <?php endif; ?>
 
+                <?php if ($footVisTotal !== null): ?>
+              <span><?= e($footVisLabel) ?></span><br>
+              <strong class="footer-visitors" style="font-size:28px;letter-spacing:1px;overflow-wrap:anywhere;"><?= number_format($footVisTotal) ?></strong>
 
-<span>Visitors Count</span><br>
-<a href="#">
-    <img src="https://s11.flagcounter.com/count2/YOURID/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"
-         alt="Flag Counter">
-</a>
+              <?php elseif ($footVisImage !== ''): ?>
+              <span><?= e($footVisLabel) ?></span><br>
+              <a href="#"><img src="<?= e($footVisImage) ?>" alt="<?= e($footVisLabel) ?>"></a>
+              <?php endif; ?>
             </div>
 
           </div>
@@ -290,7 +336,7 @@
 
           <div class="pbmit-footer-copyright-box pbmit-footer-copyright-box-2 col-md-6 col-lg-3">
 
-            <img class="img-fluid" src="images/footer--logo.jpg" alt="" />
+            <img class="img-fluid" src="images/footer-logo.webp" alt="" />
 
           </div>
 
@@ -342,41 +388,13 @@
 
             <ul>
 
-              <li><a href="https://www.facebook.com/anmolchemicalsgroup" target="_blank">
+              <?php foreach ($siteSocial as $social): ?>
+              <li><a href="<?= e($social['url']) ?>" target="_blank" rel="noopener"<?= trim((string) $social['label']) !== '' ? ' title="' . e($social['label']) . '"' : '' ?>>
 
-                  <span><i class="fa fa-facebook-official" aria-hidden="true"></i></span>
-
-                </a></li>
-
-              <li><a href="https://twitter.com/anmolchemical" target="_blank">
-
-                  <span><i class="fa fa-twitter-square" aria-hidden="true"></i></i></span>
+                  <span><i class="<?= e($social['icon']) ?>" aria-hidden="true"></i></span>
 
                 </a></li>
-
-              <li><a href="https://www.instagram.com/anmolchemicalsgroup/" target="_blank">
-
-                  <span><i class="fa fa-instagram" aria-hidden="true"></i></span>
-
-                </a></li>
-
-              <li><a href="https://www.youtube.com/channel/UC-uR7whCF-cYvtA2ofpXk5w" target="_blank">
-
-                  <span><i class="fa fa-youtube-play" aria-hidden="true"></i></span>
-
-              <li><a
-
-                  href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQHGxwf67-brMAAAAYp4eGoAyC2cs-yp_AGm0tj8XaqQE0O2aEXh1jETUMFOkyQkOQ0P3piskRd4To7AWqMMCmHw87WaI2ShvC4H_W2rJBUJ9MRJUdvOCu1gtgIbYWulIroJ6xw=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fanmol-chemicals%2F"
-
-                  target="_blank">
-
-                  <span> <i class="fa fa-linkedin-square" aria-hidden="true"></i></span>
-
-
-
-
-
-                </a></li>
+              <?php endforeach; ?>
 
             </ul>
 
@@ -391,3 +409,17 @@
   </div>
 
 </footer>
+<script>
+  (function () {
+    // one request per browser session; the server ignores bots and repeat visits
+    window.addEventListener('load', function () {
+      try {
+        var key = 'vc_' + new Date().toDateString();
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch (e) {}
+
+      fetch('visit.php', { method: 'POST', credentials: 'same-origin', keepalive: true });
+    });
+  })();
+</script>

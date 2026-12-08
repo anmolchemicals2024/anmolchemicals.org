@@ -3,7 +3,6 @@
 <?php
 
 function sendmail($emailT, $subject, $html_content, $number, $message, $file_tmp, $file_name, $department)
-
 {
 
     require_once("PHPMailer/PHPMailerAutoload.php");
@@ -22,7 +21,7 @@ function sendmail($emailT, $subject, $html_content, $number, $message, $file_tmp
 
     $mail->Username = 'noreply@anmolchemicals.org';
 
-    $mail->Password = 'Master@@123@@';
+    $mail->Password = 'i hide that';
 
     $mail->SMTPSecure = 'ssl';
 
@@ -306,7 +305,7 @@ html,body {
                 if ($response == true) {
 
                     echo " <h2> <strong>Your message has been sent.</strong> <br> We will contact you as soon as possible. </h2> <br>
-                            <a href="index.php">Back to homepage</a> "; 
+                            <a href='index.php'>Back to homepage</a> "; 
 
                  }else{
 

@@ -38,6 +38,11 @@ body {
 
 @media(max-width:1400px) {
 
+     .tab-bg-one {
+        padding: 280px 0 0 0;
+    }
+
+
     .header-style-1 .pbmit-slider-area {
 
         margin-right: 70px
@@ -1014,7 +1019,7 @@ body {
 
     .contact-form .contact-form-single {
 
-        padding: 170px 60px
+        padding: 120px 60px
 
     }
 
@@ -1082,7 +1087,7 @@ body {
 
     .tab-bg-one {
 
-        padding: 260px 0 0 0
+        padding: 130px 0 0 0
 
     }
 
@@ -1256,7 +1261,7 @@ body {
 
     .tab-single-one {
 
-        margin-top: 30px
+        margin-top: 130px
 
     }
 
@@ -1903,7 +1908,14 @@ body {
         display: none
 
     }
+
+        .tab-single-one {
+        margin-top: 60px;
+    }
     
+        .tab-bg-one {
+        padding: 60px 0 0 0;
+    }
 
 }
 
@@ -1916,6 +1928,14 @@ body {
         font-size: 40px;
 
         line-height: 46px
+
+    }
+
+     .appoinment-bg-one {
+
+        padding-top: 0;
+
+        padding-bottom: 30px
 
     }
 
@@ -2161,13 +2181,19 @@ body {
 
     .tab-single-one {
 
-        margin-top: 0
+        margin-top: 30px ;
+    }
+
+     .tab-bg-one {
+
+        padding: 60px 0 0 0
+
 
     }
 
     .appoinment-bg-one {
 
-        padding-top: 80px
+        padding-top: 40px
 
     }
 
@@ -3001,7 +3027,7 @@ body {
 
         position: relative;
 
-        margin: 70px 0
+        margin: 70px 0 0 0;
 
     }
     .pro-right-box {
@@ -3015,6 +3041,11 @@ body {
     .page-content {
         margin: 62px 0px;
     }
+
+     .page-content {
+        margin: 62px 0px;
+    }
+
     .product-right{
         margin-top: 68px;
     }
@@ -3187,6 +3218,10 @@ body {
         padding-right: 55px
 
     }
+      .msn-rit {
+    
+    top: -28px;
+    }
 
 }
 
@@ -3212,6 +3247,11 @@ body {
 
         padding: 40px 20px 40px 45px
 
+    }
+
+    .msn-rit {
+    
+    top: -28px;
     }
 
 }
@@ -3283,4 +3323,31 @@ body {
 ul.pagination {
     width: 100%;
     overflow: auto!important;
+}
+
+/* header contact boxes */
+@media (min-width: 1200px) {
+  .site-header .pre-header { height: auto; }
+  .pre-header .container > .d-flex { gap: 24px; }
+  .pre-header .site-branding { flex: 0 0 auto; }
+  .pre-header .pbmit-header-info { flex: 1 1 0; min-width: 0; }
+  .pre-header .pbmit-header-info-inner { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
+  .pre-header .pbmit-header-box { display: flex; align-items: center; gap: 12px; flex: 0 1 auto; min-width: 0; }
+  .pre-header .pbmit-header-box-1 { flex: 1 1 0; }          /* address takes the free space */
+  .pre-header .pbmit-header-box-3 { flex-shrink: 0; }       /* phone numbers never break */
+  .pre-header .pbmit-header-box-icon { position: static; flex: 0 0 auto; }
+  .pre-header .hdr-text { display: block; min-width: 0; }
+  .pre-header .pbmit-header-box-title,
+  .pre-header .pbmit-header-box-content { display: block; overflow-wrap: anywhere; }
+  .pre-header .hdr-address {                                /* maximum 2 lines, then ... */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+/* tablet and mobile: hide the top contact boxes */
+@media (max-width: 1199px) {
+  .pre-header .pbmit-header-info { display: none; }
 }
