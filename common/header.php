@@ -52,7 +52,7 @@ $navActive = function (string ...$pages) use ($currentPage): string {
               <h1 class="site-title">
                 <a href="index.php" rel="home">
                   <span class="site-title-text">Anmol Chemicals Private Limited</span>
-                  <img class="pbmit-main-logo" src="images/anmol.webp" alt="anmol-logo" title=" Demo1" />
+                  <img class="pbmit-main-logo" src="images/anmol.webp" width="260" height="60" alt="anmol-logo" title=" Demo1" />
                 </a>
               </h1>
             </div>
@@ -293,7 +293,7 @@ $navActive = function (string ...$pages) use ($currentPage): string {
             <?php foreach ($heroImages as $i => $img) { ?>
                 <div class="carousel-item<?= $i === 0 ? ' active' : '' ?>">
 
-                    <img src="<?= e($img['image_path']) ?>"
+                    <img src="<?= e($img['image_path']) ?>" 
                         class="d-block w-100<?= $i === 0 ? '' : ' img-fluid' ?>"
                         alt="<?= e($img['alt_text'] ?: ($home['hero_tagline'] ?? '')) ?>">
 

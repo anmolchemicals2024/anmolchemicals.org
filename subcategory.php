@@ -57,6 +57,7 @@ $metaDescription = !empty($subcategory['description'])
 <!doctype html>
 <html class="no-js" lang="en">
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
     <meta name="robots" content="index, follow">
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
@@ -65,7 +66,7 @@ $metaDescription = !empty($subcategory['description'])
           content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="canonical"
-          href="https://anmolchemicals.org/subcategory.php?slug=<?= rawurlencode($slug) ?>">
+          href="https://anmolchemicals.org/subcategory/<?= rawurlencode($slug) ?>">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
     <!-- CSS -->
@@ -122,7 +123,7 @@ $metaDescription = !empty($subcategory['description'])
                                 </span>
                                 <span>
                                       <?php if ($crumbIndex === 0): ?>
-                                        <a href="category.php?slug=<?= rawurlencode($crumb['slug']) ?>">
+                                        <a href="category/<?= rawurlencode($crumb['slug']) ?>">
                                             <?= htmlspecialchars($crumb['category_name'], ENT_QUOTES, 'UTF-8') ?>
                                         </a>
                                     <?php else: ?>
@@ -192,13 +193,13 @@ $metaDescription = !empty($subcategory['description'])
                                                         onerror="this.onerror=null;this.src='<?= $noImage ?>';">
                                                 </div>
                                                 <div class="pbminfotech-icon-box pbminfotech-media-link">
-                                                    <a href="subcategory.php?slug=<?= $childSlug ?>&amp;from=<?= rawurlencode($subcategory['slug']) ?>">View More</a>
+                                                    <a href="subcategory/<?= $childSlug ?>?from=<?= rawurlencode($subcategory['slug']) ?>">View More</a>
                                                 </div>
                                             </div>
                                             <div class="pbminfotech-box-content">
                                                 <div class="pbminfotech-titlebox">
                                                     <h3 class="pbmit-portfolio-title">
-                                                        <a href="subcategory.php?slug=<?= $childSlug ?>&amp;from=<?= rawurlencode($subcategory['slug']) ?>"><?= $childName ?></a>
+                                                        <a href="subcategory/<?= $childSlug ?>?from=<?= rawurlencode($subcategory['slug']) ?>"><?= $childName ?></a>
                                                     </h3>
                                                 </div>
                                             </div>
@@ -214,8 +215,8 @@ $metaDescription = !empty($subcategory['description'])
                                 $noImage      = 'images/no-image/no-image.webp';
                                 $productImage = trim($product['image'] ?? '');
                                 $imageSrc     = $productImage !== '' ? $productImage : $noImage;
-                                $productUrl   = 'product-detail.php?slug=' . $productSlug
-                                            . '&amp;category=' . rawurlencode($subcategory['slug'])
+                                $productUrl   = 'product/' . $productSlug
+                                            . '?category=' . rawurlencode($subcategory['slug'])
                                             . '&amp;from=' . rawurlencode($trail[count($trail) - 1]['slug']);
                                 ?>
                                 <div class="col-lg-4 col-md-6 content">

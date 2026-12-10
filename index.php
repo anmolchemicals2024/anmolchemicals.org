@@ -271,9 +271,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                 }
                 @media(max-width:425px) {
                 .page-content { margin: 12px 0px !important; }
-                 .pbmit-heading-subheading .pbmit-title {
-                        margin-bottom: 14px !important;
-                    }
+                 
                 }
     </style>
 
@@ -284,9 +282,9 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
 
     <!-- page wrapper -->
     <div class="page-wrapper">
-
-        <!-- Header Main Area -->
+        
         <?php include('common/header.php') ?>
+        <!-- Header Main Area -->
         <!-- Header Main Area End Here -->
         <!-- Page Content -->
         <div class="page-content" id="page-content">
@@ -318,7 +316,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                         <div class="col-md-6">
                             <div class="about-us-img-one">
 
-                                <img src="<?= e($home['about_image'] ?? '') ?>" class="img-fluid" alt="<?= e($home['about_company_name'] ?? '') ?>" />
+                                <img src="<?= e($home['about_image'] ?? '') ?>" class="img-fluid" alt="<?= e($home['about_image_alt'] ?? '') ?>" />
 
                                 <?php if (!empty($home['about_link_url'])) { ?>
                                     <div class="button-wrapper">
@@ -332,7 +330,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                                                     <?php } elseif (strpos($logo, 'fa') === 0) { ?>
                                                         <i aria-hidden="true" class="<?= e($logo) ?>"></i>
                                                     <?php } else { ?>
-                                                        <img src="<?= e($logo) ?>" alt="">
+                                                        <img src="<?= e($logo) ?>" alt="<?= e($home['about_link_logo_alt'] ?? '') ?>">
                                                     <?php } ?>
                                                 </span>
                                                 <span class="button-text"><?= e($home['about_link_name'] ?? '') ?></span>
@@ -459,7 +457,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                                         <div class="pbminfotech-post-item">
                                             <div class="pbmit-service-img-wrapper">
                                                 <div class="pbmit-featured-wrapper">
-                                                    <img src="<?= e($cat['image']) ?>" class="img-fluid" alt="<?= e($cat['category_name']) ?>" />
+                                                    <img src="<?= e($cat['image']) ?>" class="img-fluid" alt="<?= e(!empty($cat['image_alt']) ? $cat['image_alt'] : $cat['category_name']) ?>" />
                                                 </div>
                                             </div>
 
@@ -541,7 +539,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
 
                                                         <div class="col-md-5">
                                                             <div class="tab-img-wrapper">
-                                                                <img src="<?= e($item['image_path']) ?>" class="img-fluid" alt="<?= e($item['title']) ?>" />
+                                                                <img src="<?= e($item['image_path']) ?>" class="img-fluid" alt="<?= e($item['image_alt']) ?>" />
                                                             </div>
                                                         </div>
 
@@ -575,7 +573,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                         <div class="col-xl-5 col-md-12">
                             <div class="tab-img">
 
-                                <img src="<?= e($home['mission_big_image'] ?? '') ?>" class="img-fluid msn-rit" alt="" />
+                                <img src="<?= e($home['mission_big_image'] ?? '') ?>" class="img-fluid msn-rit" alt="<?= e($home['mission_big_image_alt'] ?? '') ?>" />
 
                                 <div class="pbmit-ihbox pbmit-ihbox-style-4">
                                     <div class="pbmit-ihbox-box">
@@ -583,7 +581,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
 
                                             <div class="pbmit-ihbox-icon">
                                                 <div class="pbmit-ihbox-icon-wrapper pbmit-ihbox-icon-type-image">
-                                                    <img src="<?= e($home['mission_small_image'] ?? '') ?>" alt="" />
+                                                    <img src="<?= e($home['mission_small_image'] ?? '') ?>" alt="<?= e($home['mission_small_image_alt'] ?? '') ?>" />
                                                 </div>
                                             </div>
 
@@ -631,7 +629,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                                             <div class="pbmit-portfolio-img-wrapper">
                                                 <div class="pbmit-featured-wrapper">
                                                     <div class="cert-frame">
-                                                        <img src="<?= e($cert['certificate_image']) ?>" alt="<?= e($cert['certificate_name']) ?>" />
+                                                        <img src="<?= e($cert['certificate_image']) ?>" alt="<?= e(!empty($cert['certificate_image_alt']) ? $cert['certificate_image_alt'] : $cert['certificate_name']) ?>" />
                                                     </div>
                                                 </div>
                                             </div>

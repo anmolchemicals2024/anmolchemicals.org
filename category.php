@@ -45,6 +45,7 @@ $metaDescription = $categoryDescription !== ''
 <html class="no-js" lang="en">
 
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
     <meta charset="UTF-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title><?= htmlspecialchars($metaTitle, ENT_QUOTES, 'UTF-8') ?></title>
@@ -53,8 +54,7 @@ $metaDescription = $categoryDescription !== ''
           content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="canonical"
-          href="https://anmolchemicals.org/category.php?slug=<?= rawurlencode($slug) ?>">
+   <link rel="canonical" href="https://anmolchemicals.org/category/<?= rawurlencode($slug) ?>">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
 
@@ -169,7 +169,7 @@ $metaDescription = $categoryDescription !== ''
                                                                 <?php endif; ?>
                                                             </div>
                                                             <div class="pbminfotech-icon-box pbminfotech-media-link">
-                                                                <a href="subcategory.php?slug=<?= $subcategorySlug ?>&amp;from=<?= rawurlencode($category['slug']) ?>">
+                                                                <a href="subcategory/<?= $subcategorySlug ?>?from=<?= rawurlencode($category['slug']) ?>">
                                                                     View More
                                                                 </a>
                                                             </div>
@@ -177,7 +177,7 @@ $metaDescription = $categoryDescription !== ''
                                                         <div class="pbminfotech-box-content">
                                                             <div class="pbminfotech-titlebox">
                                                                 <h3 class="pbmit-portfolio-title">
-                                                                    <a href="subcategory.php?slug=<?= $subcategorySlug ?>&amp;from=<?= rawurlencode($category['slug']) ?>">
+                                                                    <a href="subcategory/<?= $subcategorySlug ?>?from=<?= rawurlencode($category['slug']) ?>">
                                                                         <?= $subcategoryName ?>
                                                                     </a>
                                                                 </h3>
@@ -218,7 +218,7 @@ $metaDescription = $categoryDescription !== ''
                                                                 >
                                                             </div>
                                                             <div class="pbminfotech-icon-box pbminfotech-media-link">
-                                                                <a href="product-detail.php?slug=<?php echo rawurlencode($product['slug']); ?>&category=<?php echo rawurlencode($category['slug']); ?>">
+                                                                <a href="product/<?php echo rawurlencode($product['slug']); ?>?category=<?php echo rawurlencode($category['slug']); ?>">
                                                                     View More
                                                                 </a>
                                                             </div>
@@ -226,7 +226,7 @@ $metaDescription = $categoryDescription !== ''
                                                         <div class="pbminfotech-box-content">
                                                             <div class="pbminfotech-titlebox">
                                                                 <h3 class="pbmit-portfolio-title">
-                                                                    <a href="product-detail.php?slug=<?php echo rawurlencode($product['slug']); ?>&category=<?php echo rawurlencode($category['slug']); ?>">
+                                                                    <a href="product/<?php echo rawurlencode($product['slug']); ?>?category=<?php echo rawurlencode($category['slug']); ?>">
                                                                         <?= $productName ?>
                                                                     </a>
                                                                 </h3>

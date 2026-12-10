@@ -32,6 +32,10 @@ body {
 
     }
 
+     .footer.site-footer:before {
+      width: calc(100% - 118px);
+    }
+
 }
 
 
@@ -42,10 +46,14 @@ body {
         padding: 280px 0 0 0;
     }
 
+   .footer.site-footer:before {
+      width: calc(100% - 218px);
+    }
+ 
 
     .header-style-1 .pbmit-slider-area {
 
-        margin-right: 70px
+        margin-right: -10px
 
     }
 
@@ -171,6 +179,10 @@ body {
 
     }
 
+    
+     .footer.site-footer:before {
+      width: calc(100% - 78px);
+    }
 }
 
 
@@ -181,6 +193,10 @@ body {
 
         display: none
 
+    }
+
+     .footer.site-footer:before {
+      width: calc(100% - 58px);
     }
 
 }
@@ -207,6 +223,10 @@ body {
 
         border-radius: 50px 0 0
 
+    }
+
+      .footer.site-footer:before {
+      width: calc(100% - 18px);
     }
 
 }
@@ -1035,6 +1055,10 @@ body {
 
     }
 
+     .footer.site-footer:before {
+      width: calc(100% - 12px);
+    }
+
 }
 
 
@@ -1295,6 +1319,14 @@ body {
 
     }
 
+     .footer.site-footer:before {
+      width: calc(100% - 18px);
+    }
+
+       .pbmit-title-bar-wrapper {
+        margin-top: -10;
+    }
+
 }
 
 
@@ -1320,6 +1352,11 @@ body {
 
 
 @media(max-width:991px) {
+
+     
+     .footer.site-footer:before {
+      width: calc(100% - 28px);
+    }
 
     .section-md {
 
@@ -1835,6 +1872,11 @@ body {
 
         padding-left: 0
 
+    }
+
+    .slider-text {
+      
+    font-size: 52px !important;
     }
 
 }
@@ -2765,6 +2807,16 @@ body {
 
     }
 
+     .slider-text {
+        margin-top: 80px;
+        font-size: 42px !important;
+    }
+
+          .w-100 {
+                margin-top: 65px !important;
+                width: 100% !important;
+            }
+
 }
 
 
@@ -3016,18 +3068,36 @@ body {
         left: 0
 
     }
+ 
 
+}
+
+@media(max-width:455px) {
+
+     .slider-text {
+                    margin-top: 120px;
+                     font-size: 22px !important;
+            }
+
+            .w-100 {
+                margin-top: 65px !important;
+    width: 100% !important;
+}
 }
 
 
 
 @media(max-width:425px) {
 
+         .slider-text {
+                    margin-top: 80px;
+                font-size: 32px !important;
+            }
+
     .carousel {
 
         position: relative;
-
-        margin: 70px 0 0 0;
+        margin: 0px 0 0 0;
 
     }
     .pro-right-box {
@@ -3074,6 +3144,18 @@ body {
         margin-top: -23px
 
     }
+
+    .pbmit-heading-subheading .pbmit-subtitle {
+  
+  margin-bottom: 40px;
+  
+}
+
+    .carousel-indicators {
+ 
+        margin-bottom: 0px;
+
+        }
 
     .faq-rht img {
 
@@ -3291,6 +3373,15 @@ body {
 
 
 @media(max-width:1700px) {
+    .pbmit-title-bar-wrapper {
+        margin-top: -10;
+    }
+
+    header-style-1 .pbmit-slider-area {
+
+         margin-top: -10;
+
+    }
 
     .header-style-2 .pbmit-header-button a {
 
@@ -3327,7 +3418,13 @@ ul.pagination {
 
 /* header contact boxes */
 @media (min-width: 1200px) {
-  .site-header .pre-header { height: auto; }
+    .pbmit-title-bar-wrapper {
+        margin-top: -10;
+    }
+  .site-header .pre-header {
+    height: 110px;          /* fixed, not auto */
+    overflow: hidden;
+  }
   .pre-header .container > .d-flex { gap: 24px; }
   .pre-header .site-branding { flex: 0 0 auto; }
   .pre-header .pbmit-header-info { flex: 1 1 0; min-width: 0; }

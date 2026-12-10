@@ -24,6 +24,7 @@ $companyName = trim($about['about_company_name'] ?? '') ?: 'ANMOL CHEMICALS PRIV
 $link = trim($about['about_link_url'] ?? '');
 $headerImage = trim($about['header_image'] ?? '');
 $aboutImage = trim($about['about_image'] ?? '') ?: 'images/about-us2.jpg';
+$aboutImageAlt = trim($about['about_image_alt'] ?? '') ?: $mainTitle;
 
 
 // SEO
@@ -261,7 +262,7 @@ $headerStyle = $headerImage !== ''
           <div class="row">
             <div class="col-xl-6 col-md-12">
               <div class="about-us-img-one abut-us-inner">
-                <img src="<?= $h($aboutImage) ?>" class="img-fluid w-100" alt="<?= $h($mainTitle) ?>">
+                <img src="<?= $h($aboutImage) ?>" class="img-fluid w-100" alt="<?= $h($aboutImageAlt) ?>">
                 <div class="button-wrapper">
                   <a href="<?= $h($link) ?>" class="button-link" target="_blank">
                     <span class="button-content-wrapper">
@@ -294,7 +295,7 @@ $headerStyle = $headerImage !== ''
                           <div class="pbmit-ihbox-icon">
                             <div class="pbmit-ihbox-icon-wrapper">
                               <?php if (!empty($item['icon'])): ?>
-                                <img src="<?= $h($item['icon']) ?>" alt="<?= $h($item['label']) ?>" width="64" height="64">
+                                <img src="<?= $h($item['icon']) ?>" alt="<?= $h($item['icon_alt']) ?>" width="64" height="64">
                               <?php else: ?>
                                 <i class="pbmit-industrey-icon pbmit-industrey-icon-professional"></i>
                               <?php endif; ?>
@@ -327,7 +328,7 @@ $headerStyle = $headerImage !== ''
                   <div class="vision-card <?= $i % 2 === 0 ? 'vision-blue' : 'vision-gray' ?>">
                     <?php if (!empty($item['icon_path'])): ?>
                       <div class="vision-card-icon">
-                        <img src="<?= $h($imageBase . $item['icon_path']) ?>" alt="<?= $h($item['label']) ?>">
+                        <img src="<?= $h($imageBase . $item['icon_path']) ?>" alt="<?= $h($item['icon_alt']) ?>">
                       </div>
                     <?php endif; ?>
                     <h4><?= $h($item['label']) ?></h4>

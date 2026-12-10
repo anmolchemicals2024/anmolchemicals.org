@@ -159,7 +159,7 @@ function renderBlogCertificates(array $certificates)
                         <?php foreach ($certificates as $certificate): ?>
                             <div class="col-lg-3 col-sm-6">
                                 <img src="<?= blogH($certificate['certificate_image']) ?>" class="img-fluid-cert"
-                                    alt="<?= blogH($certificate['certificate_name']) ?>" loading="lazy">
+                                    alt="<?= blogH($certificate['certificate_image_alt'] ?: $certificate['certificate_name']) ?>" loading="lazy">
                             </div>
                         <?php endforeach; ?>
                     </div>

@@ -256,15 +256,14 @@ $footVisImage   = trim($siteSettings['footer_visitor_image'] ?? '');
               <?php endif; ?>
 
            <?php if (!empty($siteHotlines)): ?>
-            <h3 class="footer-phone">
-                <?php foreach ($siteHotlines as $i => $line): ?>
-                    <?= $i > 0 ? '<br>' : '' ?>
+                <h3 class="footer-phone">
+                  <?php foreach ($siteHotlines as $line): ?>
                     <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $line['value'])) ?>">
-                        <?= e($line['value']) ?>
+                      <?= e($line['value']) ?>
                     </a>
-                <?php endforeach; ?>
-            </h3>
-        <?php endif; ?>
+                  <?php endforeach; ?>
+                </h3>
+              <?php endif; ?>
 
                 <?php if ($footVisTotal !== null): ?>
               <span><?= e($footVisLabel) ?></span><br>

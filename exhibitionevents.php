@@ -26,8 +26,9 @@ $galleryImages = $eventId ? getEventImages($eventId, 'gallery') : [];   // Event
 $pageTitle   = $event['breadcrumb_title'] ?? 'Events Gallery';
 $metaDesc    = trim(strip_tags($eventSeo ['meta_description'] ?? ''));
 $metaDesc    = $metaDesc !== '' ? mb_substr($metaDesc, 0, 160) : 'Bulk Drugs / API, Excipients Manufacturers Companies Mumbai - Careers.';
-$headerStyle = !empty($event['header_image'])
-    ? ' style="background-image:url(\'' . e($event['header_image']) . '\');"'
+
+    $headerStyle = !empty($event['header_image'])
+    ? ' style="background-image: url(\'' . e($event['header_image']) . '\') !important;"'
     : '';
 ?>
 <!doctype html>
@@ -155,12 +156,9 @@ $headerStyle = !empty($event['header_image'])
                   <?php foreach ($bannerImages as $i => $banner) { ?>
                   <div class="carousel-item<?= $i === 0 ? ' active' : '' ?>">
                      <a href="<?= e($banner['image_path']) ?>"
-                        data-toggle="lightbox"
-                        target="_blank"
                         title="<?= e($banner['image_title']) ?>"
-                        data-gallery="gallery"
-                        class="col-md-4">
-                     <img src="<?= e($banner['image_path']) ?>" class="img-fluid rounded" alt="<?= e($banner['image_title']) ?>" data-aos="zoom-in">
+                        class="col-md-4 event-banner-link">
+                        <img src="<?= e($banner['image_path']) ?>" class="img-fluid rounded" alt="<?= e(!empty($banner['image_alt']) ? $banner['image_alt'] : $banner['image_title']) ?>" data-aos="zoom-in">
                      </a>
                   </div>
                   <?php } ?>
@@ -187,12 +185,14 @@ $headerStyle = !empty($event['header_image'])
                <hr>
                <div class="container">
                </div>
-               <div class="row">
+              <div class="row event-gallery">
                   <?php foreach ($galleryImages as $img) { ?>
-                  <a href="<?= e($img['image_path']) ?>" data-toggle="lightbox" title="<?= e($img['image_title']) ?>"
-                     data-gallery="gallery" class="col-md-4">
-                  <img src="<?= e($img['image_path']) ?>" title="<?= e($img['image_title']) ?>"
-                     alt="<?= e($img['image_title']) ?>" class="img-fluid rounded" data-aos="zoom-in">
+                  <a href="<?= e($img['image_path']) ?>"
+                     title="<?= e($img['image_title']) ?>"
+                     class="col-md-4 event-gallery-link">
+                     <img src="<?= e($img['image_path']) ?>"
+                       alt="<?= e(!empty($img['image_alt']) ? $img['image_alt'] : $img['image_title']) ?>"
+                        class="img-fluid rounded" data-aos="zoom-in">
                   </a>
                   <?php } ?>
                </div>
@@ -233,6 +233,38 @@ $headerStyle = !empty($event['header_image'])
       <script src="js/jquery-validate/jquery.validate.min.js"></script>
       <!-- Scripts JS -->
       <script src="js/scripts.js"></script>
+      <script>
+         jQuery(function ($) {
+
+            // Escape the title before showing it as the caption
+            function caption(item) {
+               return $('<div>').text(item.el.attr('title') || '').html();
+            }
+
+            // Events & Exhibitions gallery
+            $('.event-gallery').magnificPopup({
+               delegate: 'a.event-gallery-link',
+               type: 'image',
+               closeOnContentClick: false,
+               closeBtnInside: true,
+               gallery: {
+                  enabled: true,
+                  navigateByImgClick: true,
+                  preload: [0, 1]
+               },
+               image: { titleSrc: caption }
+            });
+
+            // Current Exhibitions carousel
+            $('#carouselExampleIndicators').magnificPopup({
+               delegate: 'a.event-banner-link',
+               type: 'image',
+               gallery: { enabled: true },
+               image: { titleSrc: caption }
+            });
+
+         });
+      </script>
       <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
       <script>
          AOS.init();

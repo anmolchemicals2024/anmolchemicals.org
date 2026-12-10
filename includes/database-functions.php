@@ -95,6 +95,7 @@ function getActiveMainCategories()
             c.category_name,
             c.slug,
             c.image,
+            c.image_alt,
             c.description
         FROM categories c
         WHERE c.status = 'active'
@@ -501,7 +502,7 @@ function getHomeMissionItems($homeContentId)
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, title, description, image_path, image_caption
+        SELECT id, title, description,image_alt, image_path, image_caption
         FROM home_mission_items
         WHERE home_content_id = :home_content_id
         AND status = 'active'
@@ -520,7 +521,7 @@ function getActiveCertificates()
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, certificate_name, certificate_image, show_on_other_pages
+        SELECT id, certificate_name, certificate_image, certificate_image_alt
         FROM certificates
         WHERE status = 'active'
         AND is_deleted = 0
@@ -538,7 +539,7 @@ function getOtherPagesCertificates()
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, certificate_name, certificate_image
+        SELECT id, certificate_name, certificate_image, certificate_image_alt
         FROM certificates
         WHERE show_on_other_pages = 1
         AND status = 'active'
@@ -562,6 +563,7 @@ function getHomeEventBanners()
             ei.event_id,
             ei.image_path,
             ei.image_title,
+            ei.image_alt,
             e.home_title,
             e.slug AS event_slug
         FROM event_images ei
@@ -717,7 +719,7 @@ function getEventImages($eventId, $type = 'gallery')
     $type = ($type === 'banner') ? 'banner' : 'gallery';
 
     $stmt = $pdo->prepare("
-        SELECT id, image_path, image_title
+        SELECT id, image_path, image_title, image_alt
         FROM event_images
         WHERE event_id = :event_id
         AND image_type = :image_type
@@ -758,7 +760,9 @@ function getAboutUsContent()
             a.id,
             a.main_title,
             a.header_image,
+            a.header_image_alt,
             a.about_image,
+            a.about_image_alt,
             h.about_company_name,
             h.about_link_url
         FROM about_us a
@@ -786,7 +790,7 @@ function getAboutInfoItems($aboutUsId)
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, icon, label, value
+        SELECT id, icon, icon_alt, label, value
         FROM about_info
         WHERE about_us_id = :about_us_id
         AND status = 'active'
@@ -965,7 +969,7 @@ function getOurVisionContent()
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, main_title, vision_title, description, header_image
+        SELECT id, main_title
         FROM our_vision
         WHERE is_deleted = 0
         ORDER BY id ASC
@@ -983,7 +987,7 @@ function getOurVisionItems($visionId)
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, label, `value`, icon_path
+        SELECT id, label, `value`, icon_path, icon_alt
         FROM our_vision_items
         WHERE our_vision_id = :our_vision_id
         AND status = 'active'
@@ -1018,7 +1022,7 @@ function getCareerPageContent()
     global $pdo;
 
     $stmt = $pdo->prepare("
-        SELECT id, main_title, header_image, overview_label,
+        SELECT id, main_title, header_image, header_image_alt, overview_label,
                overview_description, career_title, email
         FROM career_page
         ORDER BY id ASC
@@ -1486,6 +1490,17 @@ function searchEnquiryProducts($term, $limit = 15)
     $stmt->execute();
 
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+if (!defined('BASE_URL')) {
+    $scheme  = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+
+    // Project root = parent of /includes, compared against the web server's document root
+    $projectRoot = str_replace('\\', '/', dirname(__DIR__));
+    $docRoot     = rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/');
+    $basePath    = rtrim(str_replace($docRoot, '', $projectRoot), '/') . '/';
+
+    define('BASE_URL', $scheme . '://' . $_SERVER['HTTP_HOST'] . $basePath);
 }
 
 ?>

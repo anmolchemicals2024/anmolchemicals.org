@@ -72,10 +72,10 @@ $breadcrumbChain = array_merge($categoryTrail, [$category]);
 
 // Back button goes to the product's own category page, keeping the same path
 if (empty($categoryTrail)) {
-    $backUrl = 'category.php?slug=' . rawurlencode($category['slug']);
+    $backUrl = 'category/' . rawurlencode($category['slug']);
 } else {
-    $backUrl = 'subcategory.php?slug=' . rawurlencode($category['slug'])
-             . '&from=' . rawurlencode($categoryTrail[count($categoryTrail) - 1]['slug']);
+    $backUrl = 'subcategory/' . rawurlencode($category['slug'])
+             . '?from=' . rawurlencode($categoryTrail[count($categoryTrail) - 1]['slug']);
 }
 
 $productSeo = getProductPageSEO($product['id']);
@@ -132,6 +132,7 @@ $metaDescription = htmlspecialchars(
 <html class="no-js" lang="en">
 
 <head>
+    <base href="<?= htmlspecialchars(BASE_URL) ?>">
 
     <meta name="robots" content="<?php echo ($productSeo['robots_index'] ?? 1) ? 'index' : 'noindex';?>, <?php echo ($productSeo['robots_follow'] ?? 1) ? 'follow' : 'nofollow';?>" />
     <meta charset="utf-8">
@@ -152,7 +153,7 @@ $metaDescription = htmlspecialchars(
     <?php
     $canonical = !empty($productSeo['canonical_url'])
         ? $productSeo['canonical_url']
-        : 'https://anmolchemicals.org/product-detail.php?slug=' . rawurlencode($productSlug) . '&category=' . rawurlencode($categorySlug);
+        : 'https://anmolchemicals.org/product/' . rawurlencode($productSlug) . '?category=' . rawurlencode($categorySlug);
     ?>
     <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
     <!-- Favicon -->
@@ -230,11 +231,11 @@ $metaDescription = htmlspecialchars(
                                     <?php
                                     if ($crumbIndex === 0) {
                                         // First item is always the main category
-                                        $crumbUrl = 'category.php?slug=' . rawurlencode($crumb['slug']);
+                                        $crumbUrl = 'category/' . rawurlencode($crumb['slug']);
                                     } else {
                                         // Subcategory link remembers the parent before it
-                                        $crumbUrl = 'subcategory.php?slug=' . rawurlencode($crumb['slug'])
-                                                  . '&amp;from=' . rawurlencode($breadcrumbChain[$crumbIndex - 1]['slug']);
+                                        $crumbUrl = 'subcategory/' . rawurlencode($crumb['slug'])
+                                                  . '?from=' . rawurlencode($breadcrumbChain[$crumbIndex - 1]['slug']);
                                     }
                                     ?>
                                     <span class="sep">
@@ -452,7 +453,7 @@ $metaDescription = htmlspecialchars(
                             <div class="row">
                                 <?php foreach ($certificates as $cert ) : ?>
                                 <div class="col-lg-3 col-sm-6">
-                                    <img src="<?= htmlspecialchars($cert['certificate_image']) ?>" class="img-fluid-cert" alt="<?= htmlspecialchars($cert['certificate_name']) ?>">
+                                    <img src="<?= htmlspecialchars($cert['certificate_image']) ?>" class="img-fluid-cert" alt="<?= htmlspecialchars(!empty($cert['certificate_image_alt']) ? $cert['certificate_image_alt'] : $cert['certificate_name']) ?>">
                                 </div>
                                <?php endforeach; ?>
                             </div>

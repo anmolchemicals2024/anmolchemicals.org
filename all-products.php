@@ -9,6 +9,7 @@ $pageSeo = getPageSEO('products');
 <html class="no-js" lang="en">
 
 <head>
+  <base href="<?= htmlspecialchars(BASE_URL) ?>">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta http-equiv="x-ua-compatible" content="ie=edge" />
   <title> <?php echo htmlspecialchars($pageSeo['meta_title']); ?> </title>
@@ -130,10 +131,10 @@ $pageSeo = getPageSEO('products');
                                     <div class="pbminfotech-box-content">
                                       <div class="pbminfotech-titlebox">
                                         <h6 class="pbmit-port-cat">
-                                              <a href="category.php?slug=<?= urlencode($category['slug']) ?>" rel="tag">
-                                                    <?= htmlspecialchars($category['category_name']) ?>
+                                              <a href="category/<?= urlencode($category['slug']) ?>" rel="tag">
+                                                  <?= htmlspecialchars($category['category_name']) ?>
                                               </a>
-                                         </h6>
+                                          </h6>
                                          </div>
                                     </div>
                                 </div>

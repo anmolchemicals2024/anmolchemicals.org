@@ -1,0 +1,35 @@
+ErrorDocument 404 /anmolchemicals.org/404.php
+
+RewriteEngine On
+RewriteBase /anmolchemicals.org/
+
+# ---------- OLD -> NEW (301), only when the browser requested the old URL ----------
+
+# category.php?slug=x
+RewriteCond %{THE_REQUEST} \s[^\s]*category\.php\?slug=([^&\s]+) [NC]
+RewriteRule ^category\.php$ category/%1? [R=301,L,NE]
+
+# subcategory.php?slug=x&from=y
+RewriteCond %{THE_REQUEST} \s[^\s]*subcategory\.php\?slug=([^&\s]+)&from=([^&\s]+) [NC]
+RewriteRule ^subcategory\.php$ subcategory/%1?from=%2 [R=301,L,NE]
+
+# subcategory.php?slug=x
+RewriteCond %{THE_REQUEST} \s[^\s]*subcategory\.php\?slug=([^&\s]+) [NC]
+RewriteRule ^subcategory\.php$ subcategory/%1? [R=301,L,NE]
+
+# product-detail.php?slug=x&category=y&from=z
+RewriteCond %{THE_REQUEST} \s[^\s]*product-detail\.php\?slug=([^&\s]+)&category=([^&\s]+)&from=([^&\s]+) [NC]
+RewriteRule ^product-detail\.php$ product/%1?category=%2&from=%3 [R=301,L,NE]
+
+# product-detail.php?slug=x&category=y
+RewriteCond %{THE_REQUEST} \s[^\s]*product-detail\.php\?slug=([^&\s]+)&category=([^&\s]+) [NC]
+RewriteRule ^product-detail\.php$ product/%1?category=%2 [R=301,L,NE]
+
+# product-detail.php?slug=x
+RewriteCond %{THE_REQUEST} \s[^\s]*product-detail\.php\?slug=([^&\s]+) [NC]
+RewriteRule ^product-detail\.php$ product/%1? [R=301,L,NE]
+
+# ---------- PRETTY -> REAL FILE ----------
+RewriteRule ^category/([^/]+)/?$    category.php?slug=$1       [L,QSA]
+RewriteRule ^subcategory/([^/]+)/?$ subcategory.php?slug=$1    [L,QSA]
+RewriteRule ^product/([^/]+)/?$     product-detail.php?slug=$1 [L,QSA]

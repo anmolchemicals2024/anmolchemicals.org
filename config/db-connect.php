@@ -6,6 +6,12 @@ $dbname = "anmolchemicals_admin";
 $username = "root";
 $password = "";
 
+// //production databse
+// $host = "localhost:3306";
+// $dbname = "anmolchemicals_admin";
+// $username = "anmolchemicals_root";
+// $password = "=YnRSPF7,a9udAT+";
+
 try {
     $pdo = new PDO(
         "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
