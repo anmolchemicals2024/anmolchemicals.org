@@ -15,7 +15,8 @@ $slug = trim($_GET['slug'] ?? '');
 
 if ($slug === '') {
     http_response_code(404);
-    exit('Product not found.');
+    require __DIR__ . '/404.php'; 
+    exit;
 }
 
 // Fetch active product
@@ -26,7 +27,8 @@ $certificates = getOtherPagesCertificates();
 
 if (!$product) {
     http_response_code(404);
-    exit('Product not found.');
+    require __DIR__ . '/404.php'; 
+    exit;
 }
 
 // Fetch assigned category
@@ -51,7 +53,8 @@ $category = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$category) {
     http_response_code(404);
-    exit('Product category not found.');
+    require __DIR__ . '/404.php'; 
+    exit;
 }
 
 // Which parent of the product's category did the visitor come through? (?from=parent-slug)

@@ -155,8 +155,9 @@ function contactNotify(array $enquiry, array $recipients): bool
         $mail->Password   = MAIL_PASS;
         $mail->CharSet    = 'UTF-8';
         $mail->Timeout    = 15;
-        $mail->SMTPDebug  = 0;
-    
+       $mail->SMTPAuth   = true;
+        $mail->SMTPSecure = MAIL_SECURE;   // 'ssl' for 465, 'tls' for 587
+        $mail->SMTPDebug  = 0;            
 
         if (defined('MAIL_ALLOW_SELF_SIGNED') && MAIL_ALLOW_SELF_SIGNED) {
             $mail->SMTPOptions = ['ssl' => [

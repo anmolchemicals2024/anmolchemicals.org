@@ -1,5 +1,6 @@
 <?php
 http_response_code(404);
+require_once __DIR__ . '/includes/database-functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +8,6 @@ http_response_code(404);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 - Page Not Found | Anmol Chemicals</title>
-
     <style>
         body {
             margin: 0;
@@ -23,7 +23,8 @@ http_response_code(404);
             justify-content: flex-start;  /* push content to the left */
             padding: 20px 6%;
             box-sizing: border-box;
-            background-image: url(images/404.png);
+            background-image: url(<?= BASE_URL ?>/images/404.png);
+             /* background-image: url('/web.anmolchemicals.org/images/404.png'); */
             background-size: cover;
             background-position: center right;
             background-repeat: no-repeat;

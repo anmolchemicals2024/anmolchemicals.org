@@ -1111,7 +1111,7 @@ body {
 
     .tab-bg-one {
 
-        padding: 130px 0 0 0
+        padding: 90px 0 0 0
 
     }
 
@@ -1285,7 +1285,7 @@ body {
 
     .tab-single-one {
 
-        margin-top: 130px
+        margin-top: 10px
 
     }
 
@@ -1881,6 +1881,13 @@ body {
 
 }
 
+@media(max-width:850px) {
+.tab-single-one {
+
+        margin-top: 10px
+
+    }
+}
 
 
 @media(max-width:820px) {
@@ -1956,7 +1963,7 @@ body {
     }
     
         .tab-bg-one {
-        padding: 60px 0 0 0;
+        padding: 30px 0 0 0;
     }
 
 }
@@ -2057,7 +2064,7 @@ body {
 
     .pbmit-heading-subheading .pbmit-title {
 
-        font-size: 26px;
+        font-size: 36px;
 
         line-height: 36px
 
@@ -3074,15 +3081,34 @@ body {
 
 @media(max-width:455px) {
 
-     .slider-text {
-                    margin-top: 120px;
-                     font-size: 22px !important;
-            }
+    .slider-text {
+            margin-top: 120px;
+                font-size: 32px !important;
+                padding: 10px !important;
+    }
 
-            .w-100 {
-                margin-top: 65px !important;
-    width: 100% !important;
+    .pbmit-tab-content-wrapper {
+        margin-bottom: 90px;
+    }
+
+    .home-abt-ttl {
+            font-size: 54px;
+            color: #03a9f4;
+            line-height: 0.8;
+    }
+    .w-100 {
+        margin-top: 65px !important;
+        width: 100% !important;
+    }
+      .pbmit-heading-subheading .req{
+          margin-bottom: 50px;
+       }
 }
+
+@media(max-width:370px) {
+      .slider-text {
+            margin-top: 120px;
+            }
 }
 
 
@@ -3090,8 +3116,13 @@ body {
 @media(max-width:425px) {
 
          .slider-text {
-                    margin-top: 80px;
-                font-size: 32px !important;
+            margin-top: 80px;
+           font-size: 32px !important;
+            }
+
+
+                p {
+    margin: 0 0 10px;
             }
 
     .carousel {
@@ -3199,21 +3230,27 @@ body {
 
         line-height: 36px;
 
-        margin-bottom: 74px;
+        margin-bottom: 34px;
 
         margin-top: -23px
 
     }
 
+     .pbmit-heading-subheading .our-products-title {
+
+        margin-top: 23px
+
+    }
+
+       .pbmit-heading-subheading .req{
+          margin-bottom: 50px;
+       }
+
     .home-abt-ttl
-
-{
-
-   
-
-    font-size: 40px!important;
-
-}}
+        {
+            font-size: 40px!important;
+        }
+}
 
 .home-abt-ttl
 
@@ -3300,10 +3337,6 @@ body {
         padding-right: 55px
 
     }
-      .msn-rit {
-    
-    top: -28px;
-    }
 
 }
 
@@ -3330,12 +3363,6 @@ body {
         padding: 40px 20px 40px 45px
 
     }
-
-    .msn-rit {
-    
-    top: -28px;
-    }
-
 }
 
 
@@ -3447,4 +3474,9 @@ ul.pagination {
 /* tablet and mobile: hide the top contact boxes */
 @media (max-width: 1199px) {
   .pre-header .pbmit-header-info { display: none; }
+}
+.header-style-1 .site-header-menu-wrapper { height: 70px; margin-bottom: 0; }
+
+@media (max-width: 1199px) {
+  .header-style-1 .site-header-menu-wrapper { height: auto; }
 }

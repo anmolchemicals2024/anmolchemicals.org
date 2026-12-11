@@ -1,7 +1,10 @@
 ErrorDocument 404 /anmolchemicals.org/404.php
+# ErrorDocument 404 /web.anmolchemicals.org/404.php 
 
 RewriteEngine On
 RewriteBase /anmolchemicals.org/
+# RewriteBase /web.anmolchemicals.org/
+
 
 # ---------- OLD -> NEW (301), only when the browser requested the old URL ----------
 
@@ -33,3 +36,8 @@ RewriteRule ^product-detail\.php$ product/%1? [R=301,L,NE]
 RewriteRule ^category/([^/]+)/?$    category.php?slug=$1       [L,QSA]
 RewriteRule ^subcategory/([^/]+)/?$ subcategory.php?slug=$1    [L,QSA]
 RewriteRule ^product/([^/]+)/?$     product-detail.php?slug=$1 [L,QSA]
+
+# ---------- ANYTHING THAT DOESN'T EXIST -> 404 page ----------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]

@@ -300,7 +300,7 @@ $navActive = function (string ...$pages) use ($currentPage): string {
                     <?php if ($i === 0) { ?>
                         <div class="carousel-caption d-flex flex-column h-100 align-items-center justify-content-center">
                             <h2 class="bg-opacity-50 py-2 px-4  slider-text"><?= e($home['hero_tagline'] ?? '') ?></h2>
-                            <p class="bg-opacity-50 py-2 px-4"><?= e($home['hero_subtagline'] ?? '') ?></p>
+                            <p class="bg-opacity-50 py-2 px-4 hero-p"><?= e($home['hero_subtagline'] ?? '') ?></p>
                             <a href="contact-us.php#contact-form" class="btn btn-outline-light px-4 py-2 rounded-0 slider-btn">Contact Us</a>
                         </div>
                     <?php } ?>

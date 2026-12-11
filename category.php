@@ -17,8 +17,8 @@ $category = getActiveCategoryBySlug($slug);
 
 // Only allow main categories (parent_id must be NULL)
 if (!$category || $category['parent_id'] !== null) {
-    http_response_code(404);
-    exit('Category not found.');
+    require __DIR__ . '/404.php'; 
+    exit;
 }
 
 // Fetch active subcategories

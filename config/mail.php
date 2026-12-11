@@ -5,8 +5,8 @@
  */
 
 if (!defined('MAIL_HOST'))        define('MAIL_HOST', 'smtp.gmail.com');
-if (!defined('MAIL_PORT'))        define('MAIL_PORT', 465);
-if (!defined('MAIL_SECURE'))      define('MAIL_SECURE', 'ssl');            // 465 = 'ssl', 587 = 'tls'
+if (!defined('MAIL_PORT'))        define('MAIL_PORT', 587);
+if (!defined('MAIL_SECURE'))      define('MAIL_SECURE', 'tls');            // 465 = 'ssl', 587 = 'tls'
 if (!defined('MAIL_USER'))        define('MAIL_USER', 'ask.mubychem@gmail.com');
 if (!defined('MAIL_PASS'))        define('MAIL_PASS', 'yjyv zatg zelv qfzl');                 // <- mailbox password
 if (!defined('MAIL_FROM'))        define('MAIL_FROM', 'ask.mubychem@gmail.com');   // a mailbox on your domain

@@ -2644,6 +2644,19 @@ a.btn-arrow span:after {
   position: relative;
   z-index: 2;
 }
+
+.site-header-menu .navigation > li.active > a,
+.site-header-menu .navigation > li.current-menu-item > a {
+  color:var(--pbmit-global-color);            /* same colour as the sticky active tab */
+}
+
+.site-header-menu .navigation > li.active > a::before,
+.site-header-menu .navigation > li.active > a::after {
+  /* only if the sticky version shows an underline/bar; copy its rules here */
+  opacity: 1;
+  width: 100%;
+}
+
 .header-style-1 .pbmit-social-links {
   position: absolute;
   z-index: 10;
@@ -3760,7 +3773,7 @@ a.btn-arrow span:after {
 }
 .pbmit-tab-content-wrapper {
   margin-top: 40px;
-  margin-bottom: 0;
+  margin-bottom: 90px;
 }
 a.nav-link.pbmit-bg-color-light {
   background-color: var(--pbmit-light-color);

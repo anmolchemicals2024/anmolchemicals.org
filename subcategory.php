@@ -15,7 +15,8 @@ $subcategory = getActiveCategoryBySlug($slug);
 // Must exist
 if (!$subcategory) {
     http_response_code(404);
-    exit('Subcategory not found.');
+    require __DIR__ . '/404.php'; 
+    exit;
 }
 
 // Which parent did the visitor come from? (?from=parent-slug)

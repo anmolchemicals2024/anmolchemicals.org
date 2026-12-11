@@ -150,17 +150,28 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
             cursor: grab;
         }
 
-        a.slide {
-            width: 125px;
-            height: 125px;
+     a.slide {
+    display: block;
+    height: auto;
         }
 
-        .bx-wrapper img {
-            max-width: 100%;
+        .bx-wrapper img,
+        .bxslider a.slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
             display: block;
-            margin: 9px 0px;
+            margin: 0;
         }
 
+        /* smaller arrows so they don't cover the banner on mobile */
+        @media (max-width: 768px) {
+            .bx-wrapper .bx-controls-direction a {
+                width: 28px;
+                height: 28px;
+                margin-top: -14px;
+            }
+        }
         ul.list {
             display: flex;
             flex-direction: row;
@@ -316,7 +327,13 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                         <div class="col-md-6">
                             <div class="about-us-img-one">
 
-                                <img src="<?= e($home['about_image'] ?? '') ?>" class="img-fluid" alt="<?= e($home['about_image_alt'] ?? '') ?>" />
+                               <img
+                                        src="<?= e(!empty($home['about_image'])
+                                            ? $home['about_image']
+                                            : BASE_URL . '/images/about-us2.jpg') ?>"
+                                        class="img-fluid"
+                                        alt="<?= e($home['about_image_alt'] ?? '') ?>"
+                                    />
 
                                 <?php if (!empty($home['about_link_url'])) { ?>
                                     <div class="button-wrapper">
@@ -440,7 +457,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
             <section class="service-bg-one">
                 <div class="container">
                     <div class="pbmit-heading-subheading text-light text-center">
-                        <h2 class="pbmit-title">
+                        <h2 class="pbmit-title our-products-title">
                             Our Products
                         </h2>
                     </div>
@@ -662,7 +679,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
 
                                 <div class="pbmit-heading-subheading text-white">
                                     <h4 class="pbmit-subtitle">CONATCT US</h4>
-                                    <h2 class="pbmit-title">Request a call back</h2>
+                                    <h2 class="pbmit-title req">Request a call back</h2>
                                 </div>
 
                                 <div class="pbmit-heading-desc">
@@ -750,16 +767,22 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                                     <div class="pbmit-heading-subheading text-light">
                                         <h2 class="pbmit-title"><?= e($eventBanners[0]['home_title']) ?></h2>
 
-                                       <div id="wrapper">
-                                        <div class="bxslider">
-                                            <?php foreach ($eventBanners as $banner) { ?>
-                                            <a href="javascript:void(0);" class="slide">
-                                                <img src="<?= e($banner['image_path']) ?>" class="img-fluid"
-                                                    alt="<?= e($banner['image_title'] ?: $banner['home_title']) ?>">
-                                            </a>
-                                            <?php } ?>
-                                        </div>
-                                        </div>
+                                      <div id="wrapper">
+                                                <?php
+                                                $sliderBanners = $eventBanners;
+                                                while (count($sliderBanners) < 6 && !empty($eventBanners)) {
+                                                    $sliderBanners = array_merge($sliderBanners, $eventBanners);
+                                                }
+                                                ?>
+                                                <div class="bxslider">
+                                                    <?php foreach ($sliderBanners as $banner) { ?>
+                                                    <a href="javascript:void(0);" class="slide">
+                                                        <img src="<?= e($banner['image_path']) ?>" class="img-fluid"
+                                                            alt="<?= e($banner['image_title'] ?: $banner['home_title']) ?>">
+                                                    </a>
+                                                    <?php } ?>
+                                                </div>
+                                                </div>
                                     </div>
                                 </div>
                             </div>
@@ -1017,53 +1040,68 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bxslider/4.2.15/jquery.bxslider.js"></script>
 
-    <script>
-
-  (function () {
+   <script>
+$(window).on('load', function () {
     var $slider = $('.bxslider');
+    var slider;
 
-    // the banner closest to the middle of the visible area is the focused one
     function focusCenter() {
-      var $view = $slider.closest('.bx-viewport');
-      if (!$view.length) return;
-      var r = $view[0].getBoundingClientRect();
-      var mid = r.top + r.height / 2;
-      var best = null, bestDist = Infinity;
+        var $view = $slider.closest('.bx-viewport');
+        if (!$view.length) return;
+        var r = $view[0].getBoundingClientRect();
+        var mid = r.top + r.height / 2;
+        var best = null, bestDist = Infinity;
 
-      $slider.children('a.slide').each(function () {
-        var b = this.getBoundingClientRect();
-        var d = Math.abs(b.top + b.height / 2 - mid);
-        if (d < bestDist) { bestDist = d; best = this; }
-      });
+        $slider.children('a.slide').each(function () {
+            var b = this.getBoundingClientRect();
+            var d = Math.abs(b.top + b.height / 2 - mid);
+            if (d < bestDist) { bestDist = d; best = this; }
+        });
 
-      $slider.children('a.slide').removeClass('is-focus');
-      if (best) $(best).addClass('is-focus');
+        $slider.children('a.slide').removeClass('is-focus');
+        if (best) $(best).addClass('is-focus');
     }
 
-    $slider.bxSlider({
-      mode: 'vertical',
-      speed: 500,
-      slideMargin: 20,
-      infiniteLoop: true,
-      pager: false,
-      controls: true,
-      auto: true,
-      minSlides: 3,
-      maxSlides: 3,
-      moveSlides: 1,
-      adaptiveHeight: true,
-      slideSelector: 'a.slide',
-      onSliderLoad: focusCenter,
-      onSlideBefore: function ($slide) {
-        // after this move, the next banner will be in the middle
-        $slider.children('a.slide').removeClass('is-focus');
-        $slide.next('a.slide').addClass('is-focus');
-      },
-      onSlideAfter: focusCenter
-    });
-  })();
+    function getMargin() {
+        return window.innerWidth <= 768 ? 10 : 20;
+    }
 
-        </script>
+    function initSlider() {
+        slider = $slider.bxSlider({
+            mode: 'vertical',
+            speed: 500,
+            slideMargin: getMargin(),
+            infiniteLoop: true,
+            pager: false,
+            controls: true,
+            auto: true,
+            minSlides: 3,
+            maxSlides: 3,
+            moveSlides: 1,
+            adaptiveHeight: false,
+            slideSelector: 'a.slide',
+            onSliderLoad: focusCenter,
+            onSlideBefore: function ($slide) {
+                $slider.children('a.slide').removeClass('is-focus');
+                $slide.next('a.slide').addClass('is-focus');
+            },
+            onSlideAfter: focusCenter
+        });
+    }
+
+    initSlider();
+
+    // re-measure slides when the screen size or orientation changes
+    var resizeTimer;
+    $(window).on('resize orientationchange', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            slider.destroySlider();
+            initSlider();
+        }, 250);
+    });
+});
+</script>
     <?php if ($recaptchaSiteKey !== '') { ?>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <?php } ?>
