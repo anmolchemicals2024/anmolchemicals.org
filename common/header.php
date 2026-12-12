@@ -143,7 +143,7 @@ $navActive = function (string ...$pages) use ($currentPage): string {
                             <?php if (!empty($categories)): ?>
                               <?php foreach ($categories as $headcategory): ?>
                                 <li class="<?= $currentPage === 'category.php' && $currentSlug === $headcategory['slug'] ? 'active' : '' ?>">
-                                  <a href="category.php?slug=<?= urlencode($headcategory['slug']) ?>"><?= e($headcategory['category_name']) ?></a>
+                                  <a href="<?= BASE_URL ?>category/<?= rawurlencode($headcategory['slug']) ?>"><?= e($headcategory['category_name']) ?></a>
                                 </li>
                               <?php endforeach; ?>
                             <?php else: ?>

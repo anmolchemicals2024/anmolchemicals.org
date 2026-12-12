@@ -142,7 +142,7 @@ $metaDescription = htmlspecialchars(
     <meta http-equiv="x-ua-compatible" content="ie=edge">
 
     <title><?= htmlspecialchars($metaTitle, ENT_QUOTES, 'UTF-8') ?></title>
-    <meta name="keywords" content="<?= $productSeo['meta_keywords'] ?? '' ?>">
+        <meta name="keywords" content="<?= htmlspecialchars($productSeo['meta_keywords'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <meta name="description" content="<?= $metaDescription ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta property="og:title" content="<?= htmlspecialchars(($productSeo['og_title'] ?? '') ?: $metaTitle, ENT_QUOTES, 'UTF-8') ?>">
@@ -156,7 +156,7 @@ $metaDescription = htmlspecialchars(
     <?php
     $canonical = !empty($productSeo['canonical_url'])
         ? $productSeo['canonical_url']
-        : 'https://anmolchemicals.org/product/' . rawurlencode($productSlug) . '?category=' . rawurlencode($categorySlug);
+                : BASE_URL . 'product/' . rawurlencode($productSlug) . '?category=' . rawurlencode($categorySlug);
     ?>
     <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
     <!-- Favicon -->

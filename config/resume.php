@@ -15,8 +15,8 @@
 
 // Disk folder of the resumes. It must NOT be inside htdocs / public_html.
 if (!defined('RESUME_DIR')) {
-    define('RESUME_DIR', 'C:/xampp/private/resumes');   // local XAMPP (outside htdocs)
-    // define('RESUME_DIR', '/home/anmolchemicals/private/resumes');   // live: 
+    // define('RESUME_DIR', 'C:/xampp/private/resumes');   // local XAMPP (outside htdocs)
+    define('RESUME_DIR', '/home/anmolchemicals/private/resumes');   // live: 
 }
 
 // Largest resume the form accepts (5 MB, same limit as the images)

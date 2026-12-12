@@ -9,8 +9,8 @@ if (!function_exists('e')) {
 }
 
 // URL builders – change the pattern here ONLY if your links differ
-function categoryUrl($slug)               { return 'category.php?slug=' . urlencode($slug); }
-function productUrl($slug,$categorySlug) { return 'product-detail.php?slug=' . urlencode($slug) . '&category=' . urlencode($categorySlug); }
+function categoryUrl($slug)               {   return BASE_URL . 'category/' . urlencode($slug); }
+function productUrl($slug,$categorySlug) { return BASE_URL . 'product/' . rawurlencode($slug) . '?category=' . rawurlencode($categorySlug); }
 
 // Font-Awesome icon for a category card (icons are not stored in DB)
 function categoryIcon($slug)
@@ -43,7 +43,9 @@ $eventBanners  = getHomeEventBanners();
 $trending      = getAllActiveProductsWithLinks();
 $homeSeo       = getPageSEO('home');  
 
-$eventPopup = getEventPopupBanner();
+// One setting (popup_status) controls BOTH popups
+$popupsActive = (($home['popup_status'] ?? '') === 'active');
+$eventPopup   = $popupsActive ? getEventPopupBanner() : null;
 
 if (is_file(__DIR__ . '/config/recaptcha.php')) {
     require_once __DIR__ . '/config/recaptcha.php';
@@ -330,7 +332,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
                                <img
                                         src="<?= e(!empty($home['about_image'])
                                             ? $home['about_image']
-                                            : BASE_URL . '/images/about-us2.jpg') ?>"
+                                            : BASE_URL . 'images/about-us2.jpg') ?>"
                                         class="img-fluid"
                                         alt="<?= e($home['about_image_alt'] ?? '') ?>"
                                     />
@@ -861,7 +863,7 @@ $homeEnquiryTypes = getContactPageData()['types'] ?? [];   // same dropdown opti
     <script src="revolution/rbtools.min.js"></script>
     <script src="revolution/rs6.min.js"></script>
 
-    <?php $showPopup = (($home['popup_status'] ?? '') === 'active') && !empty($home['popup_title']); ?>
+    <?php $showPopup = $popupsActive && !empty($home['popup_title']); ?>
 
     <?php if ($showPopup) { ?>
         <script type="text/javascript">

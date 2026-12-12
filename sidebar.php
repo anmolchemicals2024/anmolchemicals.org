@@ -11,7 +11,7 @@ $pageSeo = getPageSEO('products');
   <ul>
     <?php if (!empty($categories)): ?>
           <?php foreach ($categories as $sidecategory): ?>
-            <li> <a href="category.php?slug=<?= urlencode($sidecategory['slug']) ?>"><?= htmlspecialchars($sidecategory['category_name']) ?></a></li>   
+            <li> <a href="<?= BASE_URL ?>category/<?= urlencode($sidecategory['slug']) ?>" rel="tag" ><?= htmlspecialchars($sidecategory['category_name']) ?></a></li>   
 
           <?php endforeach; ?>
         <?php else: ?>

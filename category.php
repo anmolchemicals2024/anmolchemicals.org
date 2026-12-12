@@ -54,7 +54,7 @@ $metaDescription = $categoryDescription !== ''
           content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no">
-   <link rel="canonical" href="https://anmolchemicals.org/category/<?= rawurlencode($slug) ?>">
+  <link rel="canonical" href="<?= htmlspecialchars(BASE_URL . 'category/' . rawurlencode($slug)) ?>">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
 

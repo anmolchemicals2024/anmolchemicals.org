@@ -67,7 +67,7 @@ $metaDescription = !empty($subcategory['description'])
           content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="canonical"
-          href="https://anmolchemicals.org/subcategory/<?= rawurlencode($slug) ?>">
+                 href="<?= htmlspecialchars(BASE_URL . 'subcategory/' . rawurlencode($slug)) ?>">
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
     <!-- CSS -->
@@ -128,7 +128,7 @@ $metaDescription = !empty($subcategory['description'])
                                             <?= htmlspecialchars($crumb['category_name'], ENT_QUOTES, 'UTF-8') ?>
                                         </a>
                                     <?php else: ?>
-                                        <a href="subcategory.php?slug=<?= rawurlencode($crumb['slug']) ?>">
+                                          <a href="subcategory/<?= rawurlencode($crumb['slug']) ?>?from=<?= rawurlencode($trail[$crumbIndex - 1]['slug']) ?>">
                                             <?= htmlspecialchars($crumb['category_name'], ENT_QUOTES, 'UTF-8') ?>
                                         </a>
                                     <?php endif; ?>

@@ -102,7 +102,7 @@ $pageSeo = getPageSEO('products');
                         <div class="col-md-3">
                             <article class="pbmit-portfolio-style-1">
                                 <div class="pbminfotech-post-content">
-                                    <a href="category.php?slug=<?= urlencode($category['slug']) ?>" rel="tag">
+                                    <a href="<?= BASE_URL ?>category/<?= rawurlencode($category['slug']) ?>" rel="tag">
                                     <div class="pbmit-portfolio-img-wrapper">
                                       <?php
                                           $noImage = 'images/no-image/no-image.webp';
@@ -131,7 +131,7 @@ $pageSeo = getPageSEO('products');
                                     <div class="pbminfotech-box-content">
                                       <div class="pbminfotech-titlebox">
                                         <h6 class="pbmit-port-cat">
-                                              <a href="category/<?= urlencode($category['slug']) ?>" rel="tag">
+                                              <a href="<?= BASE_URL ?>category/<?= urlencode($category['slug']) ?>" rel="tag">
                                                   <?= htmlspecialchars($category['category_name']) ?>
                                               </a>
                                           </h6>
